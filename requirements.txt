@@ -3,3 +3,5 @@ python-dotenv
 requests==2.34.2
 django-ratelimit
 gunicorn
+openpyxl
+rapidfuzz
