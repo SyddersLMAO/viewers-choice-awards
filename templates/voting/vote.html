@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nominate - The Viewers Choice Awards{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/vote.css' %}">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endblock %}
+
+{% block content %}
+<main class="voting-page">
+    <section class="container">
+
+        <div class="form-heading">
+            <span class="eyebrow">THE AWARDS</span>
+            <h1>Vote for your favourite creators</h1>
+            <p>
+                Choose your favourite creators across as many categories
+                as you like. You can leave categories blank.
+            </p>
+        </div>
+
+        {% if error_message %}
+            <div class="error-message">{{ error_message }}</div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'vote' %}">
+            {% csrf_token %}
+
+            {% for category in categories %}
+                <section class="vote-category">
+
+                    <div class="category-heading">
+                        <h2>{{ category.name }}</h2>
+                        <p>{{ category.description }}</p>
+                    </div>
+
+                    <div class="creator-grid">
+
+                        {% for creator in category.creators.all %}
+                            <label class="creator-option">
+
+                                <input
+                                    type="radio"
+                                    name="category_{{ category.id }}"
+                                    value="{{ creator.id }}"
+                                >
+
+                                <div class="creator-card">
+
+                                    {% if creator.avatar %}
+                                        <img
+                                            src="{{ creator.avatar.url }}"
+                                            alt="{{ creator.name }}"
+                                        >
+                                    {% else %}
+                                        <div class="avatar-placeholder">
+                                            {{ creator.name|first|upper }}
+                                        </div>
+                                    {% endif %}
+
+                                    <h3>{{ creator.name }}</h3>
+
+                                    {% if creator.description %}
+                                        <p>{{ creator.description }}</p>
+                                    {% endif %}
+
+                                </div>
+                            </label>
+                        {% endfor %}
+
+                    </div>
+                </section>
+            {% endfor %}
+
+            <div class="turnstile-container">
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="{{ turnstile_site_key }}"
+                    data-response-field-name="turnstile_token"
+                ></div>
+            </div>
+
+            <button type="submit" class="btn btn-large">
+                Submit votes <span>→</span>
+            </button>
+
+        </form>
+
+    </section>
+</main>
+{% endblock %}

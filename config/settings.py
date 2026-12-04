@@ -53,6 +53,7 @@ INSTALLED_APPS = [
 
     'core',
     'nominations',
+    'voting',
 ]
 
 MIDDLEWARE = [
@@ -162,3 +163,7 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
