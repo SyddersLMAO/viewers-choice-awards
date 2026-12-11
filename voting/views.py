@@ -46,8 +46,8 @@ def verify_turnstile(token, remote_ip=None):
     except Exception:
         return False
 
-@ratelimit(key='ip', rate='20/d', method='POST', block=True)
-@ratelimit(key='ip', rate='5/h', method='POST', block=True)
+@ratelimit(key='header:x-real-ip', rate='20/d', method='POST', block=True)
+@ratelimit(key='header:x-real-ip', rate='5/h', method='POST', block=True)
 @require_POST
 def vote(request):
     token = request.POST.get('turnstile_token')
